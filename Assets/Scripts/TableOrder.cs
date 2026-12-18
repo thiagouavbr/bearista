@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Manages a table's coffee order lifecycle, patience timer, and delivery.
@@ -22,6 +23,7 @@ public class TableOrder : MonoBehaviour
 
     [Header("Visuals (Optional for Greyboxing)")]
     [SerializeField] private GameObject orderBubbleVisual;
+    [SerializeField] private Image patienceBar;
 
     public OrderState CurrentState { get; private set; } = OrderState.WaitingForOrder;
     public float PatienceNormalized => maxPatienceTime > 0f ? Mathf.Clamp01(_currentPatience / maxPatienceTime) : 0f;
@@ -40,6 +42,7 @@ public class TableOrder : MonoBehaviour
         {
             case OrderState.ActiveOrder:
                 _currentPatience -= Time.deltaTime;
+                UpdatePatienceBar();
                 if (_currentPatience <= 0f)
                 {
                     ExpireOrder();
@@ -96,6 +99,35 @@ public class TableOrder : MonoBehaviour
         if (orderBubbleVisual != null)
         {
             orderBubbleVisual.SetActive(active);
+        }
+
+        if (patienceBar != null)
+        {
+            patienceBar.gameObject.SetActive(active);
+        }
+    }
+
+    private void UpdatePatienceBar()
+    {
+        if (patienceBar == null)
+        {
+            return;
+        }
+
+        float ratio = PatienceNormalized;
+        patienceBar.fillAmount = ratio;
+
+        if (ratio > 0.6f)
+        {
+            patienceBar.color = Color.green;
+        }
+        else if (ratio >= 0.3f)
+        {
+            patienceBar.color = Color.yellow;
+        }
+        else
+        {
+            patienceBar.color = Color.red;
         }
     }
 }
