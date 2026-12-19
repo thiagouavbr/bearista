@@ -82,6 +82,12 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void QuitGame()
+    {
+        Application.Quit();
+        Debug.Log("[GameManager] QuitGame called.");
+    }
+
     private void EndRound()
     {
         _isRoundOver = true;
