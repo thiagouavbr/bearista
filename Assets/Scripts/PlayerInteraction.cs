@@ -1,3 +1,4 @@
+using Bearista.Art;
 using UnityEngine;
 
 /// <summary>
@@ -5,7 +6,11 @@ using UnityEngine;
 /// </summary>
 public class PlayerInteraction : MonoBehaviour
 {
-    [Header("Visuals")]
+    [Header("3D Art Integration")]
+    [SerializeField] private OtterAnimatorBridge otterBridge;
+    [SerializeField] private GameObject coffeeMugPrefab;
+
+    [Header("Greyboxing Fallback")]
     [SerializeField] private GameObject coffeeVisual;
 
     private bool _hasCoffee;
@@ -14,6 +19,11 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Start()
     {
+        if (otterBridge == null)
+        {
+            otterBridge = GetComponentInChildren<OtterAnimatorBridge>();
+        }
+
         SetCoffeeVisual(false);
     }
 
@@ -30,7 +40,17 @@ public class PlayerInteraction : MonoBehaviour
         if (_nearCounter && !_hasCoffee)
         {
             _hasCoffee = true;
-            SetCoffeeVisual(true);
+
+            if (otterBridge != null && coffeeMugPrefab != null)
+            {
+                GameObject mug = Instantiate(coffeeMugPrefab);
+                otterBridge.AttachDrink(mug);
+            }
+            else
+            {
+                SetCoffeeVisual(true);
+            }
+
             Debug.Log("[Player] Picked up coffee.");
             return;
         }
@@ -40,6 +60,25 @@ public class PlayerInteraction : MonoBehaviour
             if (_nearbyTable.TryDeliver())
             {
                 _hasCoffee = false;
+
+                if (otterBridge != null)
+                {
+                    GameObject mug = otterBridge.DetachDrink(destroyObject: false);
+                    if (mug != null)
+                    {
+                        if (_nearbyTable.MugSpot != null)
+                        {
+                            mug.transform.SetParent(_nearbyTable.MugSpot, false);
+                            mug.transform.localPosition = Vector3.zero;
+                            mug.transform.localRotation = Quaternion.identity;
+                        }
+                        else
+                        {
+                            Destroy(mug);
+                        }
+                    }
+                }
+
                 SetCoffeeVisual(false);
             }
         }

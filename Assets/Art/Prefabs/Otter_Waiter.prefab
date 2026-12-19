@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &99266957178626605
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: m_Name
+      value: Otter_Waiter
+      objectReference: {fileID: 0}
+    - target: {fileID: 1958938620347549208, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c3f4e2cb0ae4a04d92fa166d10f95cd, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1543126175263573731}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1432674256172742516}
+  m_SourcePrefab: {fileID: 100100000, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+--- !u!1 &982280686232526716 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+  m_PrefabInstance: {fileID: 99266957178626605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1543126175263573731
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982280686232526716}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 15253819925ea6c4cbde53f5a7bb9492, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1432674256172742516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982280686232526716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9fac9d2dcf132ba533932d4b2518fa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bearista.Art.OtterAnimatorBridge
+  animator: {fileID: 1543126175263573731}
+  drinkSocket: {fileID: 4221913325722029854}
+  autoDetectMovement: 1
+  walkSpeedThreshold: 0.08
+--- !u!4 &4221913325722029854 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4902285805148000973, guid: ff5de56d24e0c5e381deb38aa04bf7ef, type: 3}
+  m_PrefabInstance: {fileID: 99266957178626605}
+  m_PrefabAsset: {fileID: 0}

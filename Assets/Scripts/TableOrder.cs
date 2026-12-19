@@ -1,4 +1,5 @@
 using System;
+using Bearista.Art;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,9 +22,15 @@ public class TableOrder : MonoBehaviour
     [SerializeField] private float nextOrderDelay = 3f;
     [SerializeField] private int pointsPerDelivery = 10;
 
+    [Header("3D Art Integration")]
+    [SerializeField] private BearMoodController bearMood;
+    [SerializeField] private Transform mugSpot;
+
     [Header("Visuals (Optional for Greyboxing)")]
     [SerializeField] private GameObject orderBubbleVisual;
     [SerializeField] private Image patienceBar;
+
+    public Transform MugSpot => mugSpot;
 
     public OrderState CurrentState { get; private set; } = OrderState.WaitingForOrder;
     public float PatienceNormalized => maxPatienceTime > 0f ? Mathf.Clamp01(_currentPatience / maxPatienceTime) : 0f;
@@ -75,6 +82,10 @@ public class TableOrder : MonoBehaviour
         SetBubbleActive(false);
 
         Debug.Log($"[{name}] Order delivered! +{pointsPerDelivery} points.");
+        if (bearMood != null)
+        {
+            bearMood.SetMood(BearMood.Happy);
+        }
         OnOrderDelivered?.Invoke(pointsPerDelivery);
         return true;
     }
@@ -109,6 +120,11 @@ public class TableOrder : MonoBehaviour
 
     private void UpdatePatienceBar()
     {
+        if (bearMood != null)
+        {
+            bearMood.SetPatienceNormalized(PatienceNormalized);
+        }
+
         if (patienceBar == null)
         {
             return;
