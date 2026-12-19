@@ -35,6 +35,14 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Public entry point for the mobile UI interact button.
+    /// </summary>
+    public void OnInteractButtonPressed()
+    {
+        Interact();
+    }
+
     private void Interact()
     {
         if (_nearCounter && !_hasCoffee)

@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 10f;
     [SerializeField] private float gravity = -9.81f;
 
+    [Header("Mobile Controls (Optional)")]
+    [SerializeField] private VirtualJoystick virtualJoystick;
+
     private CharacterController _controller;
     private float _verticalVelocity;
 
@@ -28,6 +31,12 @@ public class PlayerController : MonoBehaviour
     {
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
+
+        if (virtualJoystick != null && virtualJoystick.Direction.sqrMagnitude > 0.01f)
+        {
+            horizontal = virtualJoystick.Direction.x;
+            vertical = virtualJoystick.Direction.y;
+        }
 
         Vector3 direction = new Vector3(horizontal, 0f, vertical).normalized;
 
