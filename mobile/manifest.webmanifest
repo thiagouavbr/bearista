@@ -1,0 +1,17 @@
+{
+  "name": "Bearista",
+  "short_name": "Bearista",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#231F20",
+  "theme_color": "#2E6F40",
+  "icons": [
+    {
+      "src": "TemplateData/icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
