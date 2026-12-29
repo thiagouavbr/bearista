@@ -2704,6 +2704,18 @@ PrefabInstance:
       value: Otter_Waiter
       objectReference: {fileID: 0}
     - target: {fileID: 4221913325722029854, guid: 9c2014d3470e025489b584a77ecaca5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 4221913325722029854, guid: 9c2014d3470e025489b584a77ecaca5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 4221913325722029854, guid: 9c2014d3470e025489b584a77ecaca5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 4221913325722029854, guid: 9c2014d3470e025489b584a77ecaca5a, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.016012149
       objectReference: {fileID: 0}
