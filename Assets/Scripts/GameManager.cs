@@ -84,7 +84,11 @@ public class GameManager : MonoBehaviour
 
     public void QuitGame()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        Application.OpenURL("javascript:window.close();");
+#else
         Application.Quit();
+#endif
         Debug.Log("[GameManager] QuitGame called.");
     }
 
